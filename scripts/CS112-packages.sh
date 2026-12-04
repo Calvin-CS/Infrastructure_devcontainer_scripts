@@ -63,7 +63,7 @@ chmod 0700 .ssh
 datetime=$(date +%Y%m%d%H%M%S)
 echo "Generating new SSH key for Github"
 echo "-------------------------------------------------------"
-ssh-keygen -t ed25519 -f ~/.ssh/github-$datetime -q -N ""
+ssh-keygen -t ecdsa -b 384 -f ~/.ssh/github-$datetime -q -N ""
 chmod 0600 ~/.ssh/github-$datetime
 
 if test -f ~/.ssh/config; then

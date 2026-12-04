@@ -15,7 +15,7 @@ cat >/usr/local/scripts/gen-sshkey-github.sh << EOL
 #!/bin/bash
 
 # Author: Chris Wieringa <cwieri39@calvin.edu>
-# Date: 2024-08-18
+# Date: 2026-12-03
 # Purpose: generates an SSH key for github specifically for the user
 
 cd ~
@@ -24,7 +24,7 @@ chmod 0700 .ssh
 datetime=$(date +%Y%m%d%H%M%S)
 echo "Generating new SSH key for Github"
 echo "-------------------------------------------------------"
-ssh-keygen -b 2048 -t rsa -f ~/.ssh/github-$datetime -q -N ""
+ssh-keygen -t ecdsa -b 384 -f ~/.ssh/github-$datetime -q -N ""
 chmod 0600 ~/.ssh/github-$datetime
 
 if test -f ~/.ssh/config; then
